@@ -1,1 +1,651 @@
-<!doctype html><html lang="ur-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Muft Khazana · Free Alternatives</title><style>*{box-sizing:border-box}body{margin:0;background:#100e10;color:#fff2dc;font:16px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:20px}header{padding:28px 18px;border-block-start:4px solid #e34c4c;background:#201518}h1{font-size:clamp(2rem,8vw,4rem);margin:0;color:#ffcc75}label{display:block;margin:12px 0}input,select{font:inherit;max-width:100%;min-height:44px;color:#fff2dc;background:#201518;border:1px solid #a77b48;border-radius:8px;padding:8px}input{width:100%}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}article{padding:16px;border:1px solid #66423a;border-radius:12px;background:#201518;overflow-wrap:anywhere}h2{margin:5px 0}a,small{color:#ffcb76}a{display:inline-block;padding:8px 0}footer{margin-top:20px;color:#ffcb76}</style><main><header><small>PUBLIC DIRECTORY · 02</small><h1>Muft Khazana</h1><p id="tag"></p></header><label>Language <select id="lang"><option>Roman Urdu</option><option>اردو</option><option>हिन्दी</option><option>English</option></select></label><label><span id="lab">Search</span><input id="q" type="search"></label><label>Category <select id="cat"><option>All</option></select></label><p id="count" aria-live="polite"></p><section id="cards"></section><footer><b>Roadmap · Future browser tools</b><p>Image resize/convert, SRT timestamp editor, and CSV cleanup. No tools built yet. Free tiers can change; the linked terms are authoritative. Listed 23 Dec 2026.</p></footer></main><script>const rows=[["AI Video","Runway","https://app.runwayml.com/home","AI se video clips banao","اے آئی سے ویڈیو کلپس بنائیں","एआई से वीडियो क्लिप बनाएँ","125 one-time credits; no monthly refill.","https://runway.com/pricing"],["AI Image","Adobe Firefly","https://www.adobe.com/products/firefly/features/text-to-image.html","Prompt se tasveer banao","پرامپٹ سے تصویر بنائیں","प्रॉम्प्ट से तस्वीर बनाएँ","Free daily image generations with an Adobe account; numeric allowance not verified."],["Voice / TTS","ElevenLabs","https://elevenlabs.io/pricing","Text ko awaaz mein badlo","متن کو آواز میں بدلیں","टेक्स्ट को आवाज़ में बदलें","10,000 free credits; character allowance varies by model."],["Music","Suno","https://suno.com/pricing","Prompt se gaana banao","پرامپٹ سے گانا بنائیں","प्रॉम्प्ट से गाना बनाएँ","50 song credits per day; standard features only."],["Video Editing","Adobe Express","https://www.adobe.com/express/feature/video/editor","Video trim aur edit karo","ویڈیو تراشیں اور ایڈٹ کریں","वीडियो काटें और संपादित करें","Free editor; Adobe advertises watermark-free export."],["Captions","Adobe Express","https://www.adobe.com/express/feature/video/add-caption","Automatic captions lagao","خودکار کیپشن لگائیں","अपने आप कैप्शन जोड़ें","Free online caption tool; no numeric quota verified."],["PDF / Documents","PDF24","https://tools.pdf24.org/en/","PDF merge, split aur compress karo","پی ڈی ایف جوڑیں، تقسیم اور کمپریس کریں","पीडीएफ जोड़ें, बाँटें और कम्प्रेस करें","Ad-supported; official site says no artificial limits."],["Design / Graphics","Photopea","https://www.photopea.com/","Browser mein images aur PSD edit karo","براؤزر میں تصاویر اور پی ایس ڈی ایڈٹ کریں","ब्राउज़र में चित्र और PSD संपादित करें","Free account with ads; see official terms.","https://www.photopea.com/api/accounts"],["Screen Recording","ScreenPal","https://screenpal.com/screen-recorder","Screen record karo","اسکرین ریکارڈ کریں","स्क्रीन रिकॉर्ड करें","Up to 15 minutes per recording; download required."],["File Conversion","PDF24 Converter","https://tools.pdf24.org/en/pdf-converter","Files PDF mein ya PDF se convert karo","فائلیں پی ڈی ایف میں یا اس سے تبدیل کریں","फ़ाइलें PDF में या PDF से बदलें","Ad-supported; page states no limits for its PDF converter."],["AI Video","PixVerse","https://pixverse.ai/en","Browser mein AI video banao","براؤزر میں اے آئی ویڈیو بنائیں","ब्राउज़र में एआई वीडियो बनाएँ","60 sign-up credits and 30 daily credits after login; daily credits expire at end of UTC day.","https://pixverse.ai/en"],["AI Video","Wan2.1","https://github.com/Wan-Video/Wan2.1","Apne PC par AI video banao","اپنے کمپیوٹر پر اے آئی ویڈیو بنائیں","अपने पीसी पर एआई वीडियो बनाएँ","Local text/image to video; compatible GPU required."],["AI Video","LTX-Video","https://github.com/Lightricks/LTX-Video","Apne PC par AI video banao","اپنے کمپیوٹر پر اے آئی ویڈیو بنائیں","अपने पीसी पर एआई वीडियो बनाएँ","Local text/image to video; compatible GPU required. Check the specific model license."],["AI Image","Krita AI Diffusion","https://github.com/Acly/krita-ai-diffusion","AI se tasveer banao","اے آئی سے تصویر بنائیں","एआई से चित्र बनाएँ","Free Krita plugin; local models require setup and suitable hardware."],["Voice / TTS","Piper","https://github.com/OHF-Voice/piper1-gpl","Text ko awaaz mein badlo","متن کو آواز میں بدلیں","टेक्स्ट को आवाज़ में बदलें","Free local neural TTS; check the license of each voice model."],["Music","MusicGen","https://github.com/facebookresearch/audiocraft","AI se music banao","اے آئی سے موسیقی بنائیں","एआई से संगीत बनाएँ","Free local generation; model weights are CC BY-NC 4.0 (noncommercial)."],["Video Editing","Kdenlive","https://kdenlive.org/","Video edit karo","ویڈیو ایڈٹ کریں","वीडियो संपादित करें","Free desktop editor; no subscription."],["Design / Graphics","Inkscape","https://inkscape.org/","Vector design banao","ویکٹر ڈیزائن بنائیں","वेक्टर डिज़ाइन बनाएँ","Free desktop SVG editor."],["PDF / Documents","Stirling PDF","https://github.com/Stirling-Tools/Stirling-PDF","PDF edit karo","پی ڈی ایف ایڈٹ کریں","पीडीएफ संपादित करें","Free self-hosted PDF tools; paid features are separate."],["Captions","Subtitle Edit","https://github.com/SubtitleEdit/subtitleedit","Subtitles edit karo","سب ٹائٹل ایڈٹ کریں","सबटाइटल संपादित करें","Free subtitle editing software; install locally."],["Screen Recording","OBS Studio","https://obsproject.com/","Screen record karo","اسکرین ریکارڈ کریں","स्क्रीन रिकॉर्ड करें","Free desktop recording and streaming."],["File Conversion","HandBrake","https://handbrake.fr/","Video format badlo","ویڈیو فارمیٹ بدلیں","वीडियो फ़ॉर्मैट बदलें","Free desktop video transcoder."]];const el=id=>document.getElementById(id), cat=el('cat'),q=el('q'),lang=el('lang');Array.from(new Set(rows.map(r=>r[0]))).forEach(c=>cat.add(new Option(c)));function draw(){const i=lang.selectedIndex;document.documentElement.dir=i===1?'rtl':'ltr';document.documentElement.lang=['ur-Latn','ur','hi','en'][i];el('tag').textContent=['Paid tools ke muft alternatives — AI video sab se pehle.','مہنگے ٹولز کے مفت متبادل — اے آئی ویڈیو پہلے۔','पेड टूल के मुफ़्त विकल्प — एआई वीडियो सबसे पहले।','Free alternatives to paid tools — AI video first.'][i];el('lab').textContent=['Talash / Search','تلاش / Search','खोज / Search','Search'][i];const box=el('cards');box.textContent='';const hits=rows.filter(r=>r[1]&&(!cat.selectedIndex||cat.value===r[0])&&(r.join(' ')+' '+{"AI Video":"Runway Sora Veo","AI Image":"Midjourney","Voice / TTS":"ElevenLabs","Music":"Suno Udio","Video Editing":"CapCut Pro Premiere Pro","Design / Graphics":"Canva Pro Illustrator Photoshop","PDF / Documents":"Acrobat Pro","Captions":"Kapwing Descript","Screen Recording":"Loom Camtasia","File Conversion":"CloudConvert"}[r[0]]).toLowerCase().includes(q.value.trim().toLowerCase()));el('count').textContent=hits.length+' tools';hits.forEach(r=>{const a=document.createElement('article');function add(t,s){const n=document.createElement(t);n.textContent=s;n.dir='auto';a.appendChild(n);return n}add('small',r[0]);add('h2',r[1]);add('p',i===3?'Free alternative for '+r[0].toLowerCase():r[3+i]);add('p','Free limits: '+r[6]);add('a','Open official site').href=r[2];if(r[7]){a.appendChild(document.createElement('br'));add('a','Free terms').href=r[7]}box.appendChild(a)});if(!hits.length)box.textContent='No verified tools match.'}q.oninput=cat.onchange=lang.onchange=draw;draw();</script></html>
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="22 free alternatives across 10 categories, with editorial ratings, clear limits and phone-aware Best Picks."><title>Muft Khazana · Free Alternatives</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100e10;color:#fff2dc;font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:16px}header{padding:22px 0;border-block-start:4px solid #e34c4c}h1{font-size:clamp(2rem,8vw,3.8rem);line-height:1.1;margin:8px 0;color:#ffcc75}h2{margin:8px 0;font-size:1.35rem}p{margin:10px 0}button,input,select{font:inherit;color:inherit;background:#28191d;border:1px solid #a77b48;border-radius:10px;min-height:46px;padding:10px 14px}button,select,input[type=checkbox]{cursor:pointer}button:hover,a:hover{color:#ffdf9c}button[aria-pressed=true]{background:#742e32;border-color:#ffcc75}a{color:#ffcc75;display:inline-block;min-height:44px;padding-block:10px}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ffcc75;outline-offset:3px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.topline select{min-height:44px;padding:6px;max-width:150px}.discovery{position:sticky;top:0;z-index:5;background:#100e10;border-block:1px solid #66423a;padding:10px 0;box-shadow:0 8px 16px #100e10}#search-label{display:block;font-weight:700;color:#ffcc75}#q{width:100%;font-size:1.2rem;min-height:56px;margin:4px 0 10px;border:2px solid #e35c60;background:#201518}#chips{display:flex;gap:8px;overflow-x:auto;padding:5px 3px 10px;scrollbar-width:thin}#chips button{flex-shrink:0}.filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}.check{display:flex;align-items:center;gap:8px;min-height:46px}.check input{width:22px;height:22px;accent-color:#e34c4c}.minimum{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}article{padding:18px;border:1px solid #66423a;border-radius:14px;background:#201518;overflow-wrap:anywhere}article.best{border-color:#b78a3d}.badge{display:inline-block;background:#ffcc75;color:#23180d;border-radius:20px;font-size:.85rem;font-weight:750;padding:4px 10px;margin-inline-start:8px}.stars{color:#ffcc75;font-weight:750;letter-spacing:1px}.reason{font-size:.9rem;color:#eed4b3}.category{color:#ffcb76;font-size:.85rem}footer,details{margin-block:22px;color:#dbc4ac}summary{cursor:pointer;min-height:44px;padding:8px 0}#count{font-weight:700}#empty{padding:24px;border:1px dashed #a77b48}small{font-size:.85rem}html[dir=rtl] #chips{direction:rtl}@media(max-width:400px){main{padding:12px}.minimum{gap:5px;font-size:.9rem}.discovery{padding-block:6px}#chips button{padding:8px 12px}.filters{gap:4px 10px}}
+</style></head><body><main>
+<header><div class="topline"><strong>Muft Khazana</strong><label><span id="language-label">Language</span> <select id="lang" aria-labelledby="language-label"><option value="en" selected>English</option><option value="ru">Roman Urdu</option><option value="ur">اردو</option><option value="hi">हिन्दी</option></select></label></div><h1>Muft Khazana</h1><p id="tag">Free alternatives. Clear limits. Better choices.</p></header>
+<div class="discovery"><label id="search-label" for="q">Search tools</label><input id="q" type="search" placeholder="Search free tools..." autocomplete="off"><nav id="chips" aria-label="Categories"></nav><div class="filters"><label class="check"><input type="checkbox" id="best"><span id="best-label">Best Picks only</span></label><label class="minimum" for="rating"><span id="rating-label">Minimum rating</span><select id="rating"><option value="0">Any rating</option><option value="5">5 ★</option><option value="4">4+ ★</option><option value="3">3+ ★</option><option value="2">2+ ★</option><option value="1">1+ ★</option></select></label></div></div>
+<p id="count" role="status" aria-live="polite"></p><section id="cards" aria-label="Free tools"></section><p id="empty" hidden></p><details><summary id="method-title">About these ratings</summary><p id="method"></p><p id="devices"></p></details><footer><p id="disclaimer"></p><h2 id="roadmap"></h2><p id="future"></p><small>23 Dec 2026 · Muft Khazana</small></footer></main>
+<script>
+'use strict';
+const tools=[
+  {
+    "category": "AI Video",
+    "name": "Runway",
+    "url": "https://app.runwayml.com/home",
+    "desc": [
+      "Generate AI video clips",
+      "AI se video clips banao",
+      "اے آئی سے ویڈیو کلپس بنائیں",
+      "एआई से वीडियो क्लिप बनाएँ"
+    ],
+    "limits": "125 one-time credits; no monthly refill.",
+    "terms": "https://runway.com/pricing",
+    "rating": 2,
+    "best": false,
+    "factors": [
+      "once",
+      "account",
+      "browser"
+    ]
+  },
+  {
+    "category": "AI Image",
+    "name": "Adobe Firefly",
+    "url": "https://www.adobe.com/products/firefly/features/text-to-image.html",
+    "desc": [
+      "Generate images from text prompts",
+      "Prompt se tasveer banao",
+      "پرامپٹ سے تصویر بنائیں",
+      "प्रॉम्प्ट से तस्वीर बनाएँ"
+    ],
+    "limits": "Free daily image generations with an Adobe account; numeric allowance not verified.",
+    "terms": "https://www.adobe.com/products/firefly/features/text-to-image.html",
+    "rating": 4,
+    "best": true,
+    "factors": [
+      "daily",
+      "account",
+      "browser"
+    ]
+  },
+  {
+    "category": "Voice / TTS",
+    "name": "ElevenLabs",
+    "url": "https://elevenlabs.io/pricing",
+    "desc": [
+      "Turn text into natural speech",
+      "Text ko awaaz mein badlo",
+      "متن کو آواز میں بدلیں",
+      "टेक्स्ट को आवाज़ में बदलें"
+    ],
+    "limits": "10,000 free credits; character allowance varies by model.",
+    "terms": "https://elevenlabs.io/pricing",
+    "rating": 3,
+    "best": true,
+    "factors": [
+      "limited",
+      "account",
+      "browser"
+    ]
+  },
+  {
+    "category": "Music",
+    "name": "Suno",
+    "url": "https://suno.com/pricing",
+    "desc": [
+      "Create songs from a prompt",
+      "Prompt se gaana banao",
+      "پرامپٹ سے گانا بنائیں",
+      "प्रॉम्प्ट से गाना बनाएँ"
+    ],
+    "limits": "50 song credits per day; standard features only.",
+    "terms": "https://suno.com/pricing",
+    "rating": 4,
+    "best": true,
+    "factors": [
+      "daily",
+      "account",
+      "browser"
+    ]
+  },
+  {
+    "category": "Video Editing",
+    "name": "Adobe Express",
+    "url": "https://www.adobe.com/express/feature/video/editor",
+    "desc": [
+      "Trim and edit videos online",
+      "Video trim aur edit karo",
+      "ویڈیو تراشیں اور ایڈٹ کریں",
+      "वीडियो काटें और संपादित करें"
+    ],
+    "limits": "Free editor; Adobe advertises watermark-free export.",
+    "terms": "https://www.adobe.com/express/feature/video/editor",
+    "rating": 4,
+    "best": true,
+    "factors": [
+      "free",
+      "account",
+      "browser"
+    ]
+  },
+  {
+    "category": "Captions",
+    "name": "Adobe Express",
+    "url": "https://www.adobe.com/express/feature/video/add-caption",
+    "desc": [
+      "Add automatic video captions",
+      "Automatic captions lagao",
+      "خودکار کیپشن لگائیں",
+      "अपने आप कैप्शन जोड़ें"
+    ],
+    "limits": "Free online caption tool; no numeric quota verified.",
+    "terms": "https://www.adobe.com/express/feature/video/add-caption",
+    "rating": 4,
+    "best": true,
+    "factors": [
+      "limited",
+      "account",
+      "browser"
+    ]
+  },
+  {
+    "category": "PDF / Documents",
+    "name": "PDF24",
+    "url": "https://tools.pdf24.org/en/",
+    "desc": [
+      "Merge, split and compress PDFs",
+      "PDF merge, split aur compress karo",
+      "پی ڈی ایف جوڑیں، تقسیم اور کمپریس کریں",
+      "पीडीएफ जोड़ें, बाँटें और कम्प्रेस करें"
+    ],
+    "limits": "Ad-supported; official site says no artificial limits.",
+    "terms": "https://tools.pdf24.org/en/",
+    "rating": 5,
+    "best": true,
+    "factors": [
+      "unlimited",
+      "none",
+      "browser"
+    ]
+  },
+  {
+    "category": "Design / Graphics",
+    "name": "Photopea",
+    "url": "https://www.photopea.com/",
+    "desc": [
+      "Edit images and PSD files in your browser",
+      "Browser mein images aur PSD edit karo",
+      "براؤزر میں تصاویر اور پی ایس ڈی ایڈٹ کریں",
+      "ब्राउज़र में चित्र और PSD संपादित करें"
+    ],
+    "limits": "Free account with ads; see official terms.",
+    "terms": "https://www.photopea.com/api/accounts",
+    "rating": 5,
+    "best": true,
+    "factors": [
+      "free",
+      "optional",
+      "browser"
+    ]
+  },
+  {
+    "category": "Screen Recording",
+    "name": "ScreenPal",
+    "url": "https://screenpal.com/screen-recorder",
+    "desc": [
+      "Record your screen",
+      "Screen record karo",
+      "اسکرین ریکارڈ کریں",
+      "स्क्रीन रिकॉर्ड करें"
+    ],
+    "limits": "Up to 15 minutes per recording; download required.",
+    "terms": "https://screenpal.com/screen-recorder",
+    "rating": 2,
+    "best": false,
+    "factors": [
+      "limited",
+      "install",
+      "desktop"
+    ]
+  },
+  {
+    "category": "File Conversion",
+    "name": "PDF24 Converter",
+    "url": "https://tools.pdf24.org/en/pdf-converter",
+    "desc": [
+      "Convert files to and from PDF",
+      "Files PDF mein ya PDF se convert karo",
+      "فائلیں پی ڈی ایف میں یا اس سے تبدیل کریں",
+      "फ़ाइलें PDF में या PDF से बदलें"
+    ],
+    "limits": "Ad-supported; page states no limits for its PDF converter.",
+    "terms": "https://tools.pdf24.org/en/pdf-converter",
+    "rating": 5,
+    "best": true,
+    "factors": [
+      "unlimited",
+      "none",
+      "browser"
+    ]
+  },
+  {
+    "category": "AI Video",
+    "name": "PixVerse",
+    "url": "https://pixverse.ai/en",
+    "desc": [
+      "Generate AI videos in your browser",
+      "Browser mein AI video banao",
+      "براؤزر میں اے آئی ویڈیو بنائیں",
+      "ब्राउज़र में एआई वीडियो बनाएँ"
+    ],
+    "limits": "60 sign-up credits and 30 daily credits after login; daily credits expire at end of UTC day.",
+    "terms": "https://pixverse.ai/en",
+    "rating": 4,
+    "best": true,
+    "factors": [
+      "daily",
+      "account",
+      "browser"
+    ]
+  },
+  {
+    "category": "AI Video",
+    "name": "Wan2.1",
+    "url": "https://github.com/Wan-Video/Wan2.1",
+    "desc": [
+      "Generate AI videos on your own computer",
+      "Apne PC par AI video banao",
+      "اپنے کمپیوٹر پر اے آئی ویڈیو بنائیں",
+      "अपने पीसी पर एआई वीडियो बनाएँ"
+    ],
+    "limits": "Local text/image to video; compatible GPU required.",
+    "terms": "https://github.com/Wan-Video/Wan2.1",
+    "rating": 1,
+    "best": false,
+    "factors": [
+      "hardware",
+      "install",
+      "gpu"
+    ]
+  },
+  {
+    "category": "AI Video",
+    "name": "LTX-Video",
+    "url": "https://github.com/Lightricks/LTX-Video",
+    "desc": [
+      "Generate AI videos on your own computer",
+      "Apne PC par AI video banao",
+      "اپنے کمپیوٹر پر اے آئی ویڈیو بنائیں",
+      "अपने पीसी पर एआई वीडियो बनाएँ"
+    ],
+    "limits": "Local text/image to video; compatible GPU required. Check the specific model license.",
+    "terms": "https://github.com/Lightricks/LTX-Video",
+    "rating": 1,
+    "best": false,
+    "factors": [
+      "hardware",
+      "install",
+      "gpu"
+    ]
+  },
+  {
+    "category": "AI Image",
+    "name": "Krita AI Diffusion",
+    "url": "https://github.com/Acly/krita-ai-diffusion",
+    "desc": [
+      "Generate images with a Krita plugin",
+      "AI se tasveer banao",
+      "اے آئی سے تصویر بنائیں",
+      "एआई से चित्र बनाएँ"
+    ],
+    "limits": "Free Krita plugin; local models require setup and suitable hardware.",
+    "terms": "https://github.com/Acly/krita-ai-diffusion",
+    "rating": 2,
+    "best": false,
+    "factors": [
+      "hardware",
+      "install",
+      "gpu"
+    ]
+  },
+  {
+    "category": "Voice / TTS",
+    "name": "Piper",
+    "url": "https://github.com/OHF-Voice/piper1-gpl",
+    "desc": [
+      "Turn text into speech locally",
+      "Text ko awaaz mein badlo",
+      "متن کو آواز میں بدلیں",
+      "टेक्स्ट को आवाज़ में बदलें"
+    ],
+    "limits": "Free local neural TTS; check the license of each voice model.",
+    "terms": "https://github.com/OHF-Voice/piper1-gpl",
+    "rating": 2,
+    "best": false,
+    "factors": [
+      "free",
+      "install",
+      "desktop"
+    ]
+  },
+  {
+    "category": "Music",
+    "name": "MusicGen",
+    "url": "https://github.com/facebookresearch/audiocraft",
+    "desc": [
+      "Generate music locally",
+      "AI se music banao",
+      "اے آئی سے موسیقی بنائیں",
+      "एआई से संगीत बनाएँ"
+    ],
+    "limits": "Free local generation; model weights are CC BY-NC 4.0 (noncommercial).",
+    "terms": "https://github.com/facebookresearch/audiocraft",
+    "rating": 1,
+    "best": false,
+    "factors": [
+      "hardware",
+      "install",
+      "gpu"
+    ]
+  },
+  {
+    "category": "Video Editing",
+    "name": "Kdenlive",
+    "url": "https://kdenlive.org/",
+    "desc": [
+      "Edit videos on your desktop",
+      "Video edit karo",
+      "ویڈیو ایڈٹ کریں",
+      "वीडियो संपादित करें"
+    ],
+    "limits": "Free desktop editor; no subscription.",
+    "terms": "https://kdenlive.org/",
+    "rating": 2,
+    "best": false,
+    "factors": [
+      "unlimited",
+      "install",
+      "desktop"
+    ]
+  },
+  {
+    "category": "Design / Graphics",
+    "name": "Inkscape",
+    "url": "https://inkscape.org/",
+    "desc": [
+      "Create vector graphics",
+      "Vector design banao",
+      "ویکٹر ڈیزائن بنائیں",
+      "वेक्टर डिज़ाइन बनाएँ"
+    ],
+    "limits": "Free desktop SVG editor.",
+    "terms": "https://inkscape.org/",
+    "rating": 2,
+    "best": false,
+    "factors": [
+      "unlimited",
+      "install",
+      "desktop"
+    ]
+  },
+  {
+    "category": "PDF / Documents",
+    "name": "Stirling PDF",
+    "url": "https://github.com/Stirling-Tools/Stirling-PDF",
+    "desc": [
+      "Edit PDFs with self-hosted tools",
+      "PDF edit karo",
+      "پی ڈی ایف ایڈٹ کریں",
+      "पीडीएफ संपादित करें"
+    ],
+    "limits": "Free self-hosted PDF tools; paid features are separate.",
+    "terms": "https://github.com/Stirling-Tools/Stirling-PDF",
+    "rating": 2,
+    "best": false,
+    "factors": [
+      "free",
+      "setup",
+      "server"
+    ]
+  },
+  {
+    "category": "Captions",
+    "name": "Subtitle Edit",
+    "url": "https://github.com/SubtitleEdit/subtitleedit",
+    "desc": [
+      "Edit subtitles locally",
+      "Subtitles edit karo",
+      "سب ٹائٹل ایڈٹ کریں",
+      "सबटाइटल संपादित करें"
+    ],
+    "limits": "Free subtitle editing software; install locally.",
+    "terms": "https://github.com/SubtitleEdit/subtitleedit",
+    "rating": 2,
+    "best": false,
+    "factors": [
+      "unlimited",
+      "install",
+      "desktop"
+    ]
+  },
+  {
+    "category": "Screen Recording",
+    "name": "OBS Studio",
+    "url": "https://obsproject.com/",
+    "desc": [
+      "Record and stream your desktop",
+      "Screen record karo",
+      "اسکرین ریکارڈ کریں",
+      "स्क्रीन रिकॉर्ड करें"
+    ],
+    "limits": "Free desktop recording and streaming.",
+    "terms": "https://obsproject.com/",
+    "rating": 2,
+    "best": true,
+    "factors": [
+      "unlimited",
+      "install",
+      "desktop"
+    ]
+  },
+  {
+    "category": "File Conversion",
+    "name": "HandBrake",
+    "url": "https://handbrake.fr/",
+    "desc": [
+      "Convert video formats",
+      "Video format badlo",
+      "ویڈیو فارمیٹ بدلیں",
+      "वीडियो फ़ॉर्मैट बदलें"
+    ],
+    "limits": "Free desktop video transcoder.",
+    "terms": "https://handbrake.fr/",
+    "rating": 2,
+    "best": false,
+    "factors": [
+      "unlimited",
+      "install",
+      "desktop"
+    ]
+  }
+];
+const categories=["AI Video","AI Image","Voice / TTS","Music","Video Editing","Captions","PDF / Documents","Design / Graphics","Screen Recording","File Conversion"];
+const categoryNames=[["AI Video","AI Image","Voice / TTS","Music","Video Editing","Captions","PDF / Documents","Design / Graphics","Screen Recording","File Conversion"],["AI Video","AI Tasveer","Awaaz / TTS","Music","Video Editing","Captions","PDF / Dastavez","Design / Graphics","Screen Recording","File Conversion"],["اے آئی ویڈیو","اے آئی تصویر","آواز","موسیقی","ویڈیو ایڈیٹنگ","کیپشن","پی ڈی ایف / دستاویزات","ڈیزائن / گرافکس","اسکرین ریکارڈنگ","فائل تبدیلی"],["एआई वीडियो","एआई चित्र","आवाज़ / TTS","संगीत","वीडियो एडिटिंग","कैप्शन","PDF / दस्तावेज़","डिज़ाइन / ग्राफ़िक्स","स्क्रीन रिकॉर्डिंग","फ़ाइल परिवर्तन"]];
+const text={
+  "en": {
+    "tag": "Free alternatives. Clear limits. Better choices.",
+    "language": "Language",
+    "search": "Search tools",
+    "placeholder": "Search free tools...",
+    "categories": "Categories",
+    "all": "All tools",
+    "best": "Best Pick",
+    "only": "Best Picks only",
+    "rating": "Minimum rating",
+    "any": "Any rating",
+    "count": "tools",
+    "empty": "No tools match. Try a broader search or lower rating.",
+    "limits": "Free limits",
+    "open": "Open official site",
+    "terms": "Free terms",
+    "note": "Editorial ratings, not user reviews. We weigh free allowance, signup friction and phone-browser usability. Daily refills beat one-time credits. Local GPU tools score poorly for phones. Scores are estimates, not device benchmarks.",
+    "disclaimer": "Free tiers can change. Limits below are the existing directory notes, not newly re-verified offers. Check official terms. No claim that every service exports without a watermark.",
+    "roadmap": "Future browser tools",
+    "future": "Image resize/convert, SRT timestamp editor and CSV cleanup are planned, not built.",
+    "allowance": {
+      "once": "One-time credits; no refill",
+      "daily": "Daily free refill",
+      "limited": "Limited free allowance",
+      "free": "Free tier available",
+      "unlimited": "No artificial credit quota",
+      "hardware": "Local generation needs hardware"
+    },
+    "signup": {
+      "account": "Account required",
+      "none": "No signup needed",
+      "optional": "Account optional",
+      "install": "Installation required",
+      "setup": "Self-hosting setup required"
+    },
+    "use": {
+      "browser": "Browser access; phone performance varies",
+      "desktop": "Desktop tool, not phone-browser friendly",
+      "gpu": "GPU setup; unsuitable for these phones",
+      "server": "Server setup; not a simple phone tool"
+    }
+  },
+  "ru": {
+    "tag": "Muft alternatives. Saaf limits. Behtar intikhab.",
+    "language": "Zabaan",
+    "search": "Tools talash karein",
+    "placeholder": "Muft tools talash karein...",
+    "categories": "Qism",
+    "all": "Sab tools",
+    "best": "Behtareen",
+    "only": "Sirf behtareen",
+    "rating": "Kam az kam rating",
+    "any": "Koi bhi rating",
+    "count": "tools",
+    "empty": "Koi tool nahi mila. Talash ya filters badlein.",
+    "limits": "Muft hudood",
+    "open": "Asli site kholein",
+    "terms": "Muft istemal ki sharaait",
+    "note": "Yeh hamari andazati ratings hain, user reviews nahi. Muft quota, signup aur phone browser ki asani dekhi gayi hai. Rozana credits aik baar ke credits se behtar hain. GPU tools phones ke liye kam score lete hain. Device test nahi hua.",
+    "disclaimer": "Free tiers badal sakte hain. Limits purani directory notes hain, dobara verify nahi hue. Asli sharaait dekhein. Har service watermark-free nahi hoti.",
+    "roadmap": "Aanay wale browser tools",
+    "future": "Image resize/convert, SRT editor aur CSV safai abhi sirf mansoobay hain.",
+    "allowance": {
+      "once": "Aik baar credits; refill nahi",
+      "daily": "Rozana muft refill",
+      "limited": "Mehdood muft quota",
+      "free": "Muft tier dastiyab",
+      "unlimited": "Masnooi credit quota nahi",
+      "hardware": "Local generation ke liye hardware chahiye"
+    },
+    "signup": {
+      "account": "Account zaroori",
+      "none": "Signup nahi chahiye",
+      "optional": "Account ikhtiyari",
+      "install": "Install karna zaroori",
+      "setup": "Self-hosting setup chahiye"
+    },
+    "use": {
+      "browser": "Browser mein; phone ki raftaar mukhtalif",
+      "desktop": "Desktop tool; phone browser ke liye nahi",
+      "gpu": "GPU setup; in phones ke liye munasib nahi",
+      "server": "Server setup; saada phone tool nahi"
+    }
+  },
+  "ur": {
+    "tag": "مفت متبادل۔ واضح حدود۔ بہتر انتخاب۔",
+    "language": "زبان",
+    "search": "ٹول تلاش کریں",
+    "placeholder": "مفت ٹول تلاش کریں...",
+    "categories": "زمرے",
+    "all": "تمام ٹول",
+    "best": "بہترین انتخاب",
+    "only": "صرف بہترین انتخاب",
+    "rating": "کم از کم ریٹنگ",
+    "any": "کوئی بھی ریٹنگ",
+    "count": "ٹول",
+    "empty": "کوئی ٹول نہیں ملا۔ تلاش یا فلٹر بدلیں۔",
+    "limits": "مفت حدود",
+    "open": "اصل سائٹ کھولیں",
+    "terms": "مفت استعمال کی شرائط",
+    "note": "یہ ادارتی اندازے ہیں، صارفین کے جائزے نہیں۔ مفت کوٹا، سائن اپ اور فون براؤزر کی آسانی دیکھی گئی ہے۔ روزانہ کریڈٹ ایک بار کے کریڈٹ سے بہتر ہیں۔ مقامی جی پی یو ٹول فون کے لیے کم اسکور لیتے ہیں۔ آلات پر ٹیسٹ نہیں ہوا۔",
+    "disclaimer": "مفت سہولتیں بدل سکتی ہیں۔ حدود پرانی ڈائریکٹری کے نوٹس ہیں، دوبارہ تصدیق نہیں ہوئی۔ اصل شرائط دیکھیں۔ ہر سروس واٹرمارک سے پاک نہیں ہوتی۔",
+    "roadmap": "آنے والے براؤزر ٹول",
+    "future": "تصویر کی تبدیلی، سب ٹائٹل ایڈیٹر اور سی ایس وی صفائی ابھی صرف منصوبے ہیں۔",
+    "allowance": {
+      "once": "صرف ایک بار کریڈٹ؛ ریفل نہیں",
+      "daily": "روزانہ مفت ریفل",
+      "limited": "محدود مفت کوٹا",
+      "free": "مفت درجہ دستیاب",
+      "unlimited": "مصنوعی کریڈٹ کوٹا نہیں",
+      "hardware": "مقامی جنریشن کے لیے ہارڈویئر درکار"
+    },
+    "signup": {
+      "account": "اکاؤنٹ ضروری",
+      "none": "سائن اپ ضروری نہیں",
+      "optional": "اکاؤنٹ اختیاری",
+      "install": "انسٹال کرنا ضروری",
+      "setup": "ذاتی سرور کا سیٹ اپ ضروری"
+    },
+    "use": {
+      "browser": "براؤزر میں؛ فون کی رفتار مختلف ہو سکتی ہے",
+      "desktop": "ڈیسک ٹاپ ٹول؛ فون براؤزر کے لیے نہیں",
+      "gpu": "جی پی یو سیٹ اپ؛ ان فونز کے لیے موزوں نہیں",
+      "server": "سرور سیٹ اپ؛ سادہ فون ٹول نہیں"
+    }
+  },
+  "hi": {
+    "tag": "मुफ़्त विकल्प। स्पष्ट सीमाएँ। बेहतर चुनाव।",
+    "language": "भाषा",
+    "search": "टूल खोजें",
+    "placeholder": "मुफ़्त टूल खोजें...",
+    "categories": "श्रेणियाँ",
+    "all": "सभी टूल",
+    "best": "सबसे बढ़िया",
+    "only": "सिर्फ सबसे बढ़िया",
+    "rating": "न्यूनतम रेटिंग",
+    "any": "कोई भी रेटिंग",
+    "count": "टूल",
+    "empty": "कोई टूल नहीं मिला। खोज या फ़िल्टर बदलें।",
+    "limits": "मुफ़्त सीमाएँ",
+    "open": "आधिकारिक साइट खोलें",
+    "terms": "मुफ़्त उपयोग की शर्तें",
+    "note": "ये संपादकीय अनुमान हैं, उपयोगकर्ता समीक्षाएँ नहीं। मुफ़्त कोटा, साइन अप और फ़ोन ब्राउज़र की आसानी देखी गई है। रोज़ाना क्रेडिट एक बार के क्रेडिट से बेहतर हैं। स्थानीय GPU टूल फ़ोन के लिए कम अंक पाते हैं। उपकरणों पर परीक्षण नहीं हुआ।",
+    "disclaimer": "मुफ़्त योजनाएँ बदल सकती हैं। सीमाएँ पुराने डायरेक्टरी नोट हैं, दोबारा सत्यापित नहीं हुईं। आधिकारिक शर्तें देखें। हर सेवा वॉटरमार्क-मुक्त नहीं है।",
+    "roadmap": "आने वाले ब्राउज़र टूल",
+    "future": "चित्र परिवर्तन, SRT एडिटर और CSV सफ़ाई अभी सिर्फ योजनाएँ हैं।",
+    "allowance": {
+      "once": "एक बार क्रेडिट; रीफ़िल नहीं",
+      "daily": "रोज़ाना मुफ़्त रीफ़िल",
+      "limited": "सीमित मुफ़्त कोटा",
+      "free": "मुफ़्त योजना उपलब्ध",
+      "unlimited": "कृत्रिम क्रेडिट कोटा नहीं",
+      "hardware": "स्थानीय जनरेशन के लिए हार्डवेयर चाहिए"
+    },
+    "signup": {
+      "account": "खाता ज़रूरी",
+      "none": "साइन अप नहीं चाहिए",
+      "optional": "खाता वैकल्पिक",
+      "install": "इंस्टॉल करना ज़रूरी",
+      "setup": "अपना सर्वर सेटअप चाहिए"
+    },
+    "use": {
+      "browser": "ब्राउज़र में; फ़ोन का प्रदर्शन अलग हो सकता है",
+      "desktop": "डेस्कटॉप टूल; फ़ोन ब्राउज़र के लिए नहीं",
+      "gpu": "GPU सेटअप; इन फ़ोन के लिए उपयुक्त नहीं",
+      "server": "सर्वर सेटअप; आसान फ़ोन टूल नहीं"
+    }
+  }
+};
+const langs=['en','ru','ur','hi'];
+const aliases={'AI Video':'Sora Veo Runway','AI Image':'Midjourney','Voice / TTS':'ElevenLabs','Music':'Suno Udio','Video Editing':'CapCut Pro Premiere Pro','Design / Graphics':'Canva Pro Illustrator Photoshop','PDF / Documents':'Acrobat Pro','Captions':'Kapwing Descript','Screen Recording':'Loom Camtasia','File Conversion':'CloudConvert'};
+const el=id=>document.getElementById(id);
+let category='';
+function draw(){
+ const language=el('lang').value,i=langs.indexOf(language),t=text[language];
+ document.documentElement.lang=['en','ur-Latn','ur','hi'][i];document.documentElement.dir=language==='ur'?'rtl':'ltr';
+ const labels={'tag':t.tag,'language-label':t.language,'search-label':t.search,'best-label':t.only,'rating-label':t.rating,'method':t.note,'disclaimer':t.disclaimer,'roadmap':t.roadmap,'future':t.future,'empty':t.empty};
+ Object.entries(labels).forEach(([id,value])=>el(id).textContent=value);
+ el('method-title').textContent=['About these ratings','Ratings ke bare mein','ان ریٹنگز کے بارے میں','इन रेटिंग के बारे में'][i];
+ el('devices').textContent=['Phone priority: Galaxy J7 Prime / Redmi 8. Not tested on physical devices. Best Pick is relative to this category, not a guarantee of mobile compatibility.','Phone tarjeeh: Galaxy J7 Prime / Redmi 8. Asli devices par test nahi hua. Behtareen ka matlab isi qism mein behtar hai, mobile guarantee nahi.','فون ترجیح: Galaxy J7 Prime / Redmi 8۔ اصل آلات پر ٹیسٹ نہیں ہوا۔ بہترین انتخاب اسی زمرے میں ہے، موبائل مطابقت کی ضمانت نہیں۔','फ़ोन प्राथमिकता: Galaxy J7 Prime / Redmi 8। असली उपकरणों पर परीक्षण नहीं हुआ। सबसे बढ़िया का मतलब इसी श्रेणी में है, मोबाइल की गारंटी नहीं।'][i];
+ el('q').placeholder=t.placeholder;el('rating').options[0].textContent=t.any;el('chips').ariaLabel=t.categories;el('cards').ariaLabel=t.all;
+ el('chips').replaceChildren();
+ ['',...categories].forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c?categoryNames[i][categories.indexOf(c)]:t.all;b.setAttribute('aria-pressed',String(category===c));b.onclick=()=>{category=c;draw()};el('chips').append(b)});
+ const query=el('q').value.trim().toLocaleLowerCase();
+ const hits=tools.filter(r=>(!category||category===r.category)&&(!el('best').checked||r.best)&&r.rating>=Number(el('rating').value)&&[r.name,r.category,...r.desc,r.limits,aliases[r.category],categoryNames[i][categories.indexOf(r.category)]].join(' ').toLocaleLowerCase().includes(query)).sort((a,b)=>Number(b.best)-Number(a.best)||b.rating-a.rating);
+ el('count').textContent=hits.length+' / '+tools.length+' '+t.count;
+ el('empty').hidden=hits.length!==0;el('cards').replaceChildren();
+ hits.forEach(r=>{const card=document.createElement('article');card.className=r.best?'best':'';card.dataset.category=r.category;card.dataset.rating=r.rating;card.dataset.best=r.best;function add(tag,value,cls){const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;card.append(n);return n}
+ add('span',categoryNames[i][categories.indexOf(r.category)],'category');if(r.best)add('span',t.best,'badge');add('h2',r.name).dir='auto';
+ const stars=add('div','★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+' '+r.rating+'/5','stars');stars.setAttribute('aria-label',r.rating+' / 5');
+ add('p',r.desc[i]);add('p',[t.allowance[r.factors[0]],t.signup[r.factors[1]],t.use[r.factors[2]]].join(' · ')+'.','reason');
+ const limit=add('p',t.limits+': '+r.limits);limit.dir='auto';
+ add('a',t.open).href=r.url;card.append(document.createTextNode(' · '));add('a',t.terms).href=r.terms;el('cards').append(card)});
+}
+el('q').addEventListener('input',draw);el('best').addEventListener('change',draw);el('rating').addEventListener('change',draw);el('lang').addEventListener('change',draw);draw();
+</script></body></html>
